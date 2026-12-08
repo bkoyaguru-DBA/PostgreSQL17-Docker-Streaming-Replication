@@ -207,19 +207,3 @@ SELECT * FROM pg_stat_wal_receiver; -- expect status = streaming
 If the table and 3 rows appear on the replica, replication works.
 
 ---
-
-## 9. Known Weak Spots (Fix Before Calling This "Done")
-
-- **Replica will break on restart.**
-  - The container always runs `pg_basebackup` first. On restart, the data folder is not empty, so the backup fails and the container exits.
-  - Fix: only run `pg_basebackup` if `/var/lib/postgresql/data/PG_VERSION` does not exist, then start `postgres`.
-- **No replication slot (`slot_name` is empty).**
-  - If the replica is down longer than `wal_keep_size` (256MB) allows, it falls behind and cannot recover.
-  - Fix: create a physical slot and add `-S <slot_name>` to `pg_basebackup`. Watch disk usage, because slots keep WAL until the replica reads it.
-- **`pg_hba.conf` allows `0.0.0.0/0`.**
-  - Anyone who can reach port 5432 can attempt a replication login.
-  - Fix: use the Docker network range (for example `172.18.0.0/16`).
-- **Passwords are plain text** in commands and shell history. Use env files or Docker secrets, and change `pass@123` and `welcome123`.
-- **Same host means no real high availability.** If the EC2 instance or its disk dies, both copies are lost. This is a learning/POC setup only.
-- **Ports 5432/5433 are published on the host.** Keep them closed in the EC2 security group unless you need outside access.
-- **`pg_hba.conf` change is inside the data folder.** It survives restarts, but it is lost if you recreate the primary with an empty folder.
