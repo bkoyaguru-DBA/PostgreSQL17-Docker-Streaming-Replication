@@ -68,7 +68,7 @@ docker run -d \
   --network pg-network \
   -p 5432:5432 \
   -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=pass@123 \
+  -e POSTGRES_PASSWORD=***** \
   -v /u01/primary_data:/var/lib/postgresql/data \
   postgres:17 \
   -c wal_level=replica \
@@ -124,7 +124,7 @@ docker run -d \
   --name pg17-replica \
   --network pg-network \
   -p 5433:5432 \
-  -e PGPASSWORD='welcome123' \
+  -e PGPASSWORD='*****' \
   -v /u02/replica_data:/var/lib/postgresql/data \
   --user postgres \
   --entrypoint bash \
