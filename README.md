@@ -96,7 +96,7 @@ docker exec -it pg17-primary psql -U postgres -d postgres
 
 ```sql
 \du
-CREATE USER repuser WITH REPLICATION LOGIN PASSWORD 'welcome123';
+CREATE USER repuser WITH REPLICATION LOGIN PASSWORD '*****';
 ```
 
 ---
